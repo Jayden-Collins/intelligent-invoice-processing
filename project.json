@@ -5,11 +5,14 @@
   "main": "Main.xaml",
   "dependencies": {
     "UiPath.Database.Activities": "[2.1.1]",
+    "UiPath.Excel.Activities": "[3.6.0-preview]",
+    "UiPath.GSuite.Activities": "[3.12.10]",
     "UiPath.IntegrationService.Activities": "[1.33.0]",
     "UiPath.Mail.Activities": "[2.12.10]",
     "UiPath.OmniPage.Activities": "[2.1.1]",
     "UiPath.PDF.Activities": "[4.3.0]",
     "UiPath.System.Activities": "[26.8.2]",
+    "UiPath.Testing.Activities": "[25.10.3]",
     "UiPath.UIAutomation.Activities": "[26.10.4]",
     "UiPath.WebAPI.Activities": "[2.5.2]"
   },
@@ -17,7 +20,7 @@
   "entitiesStores": [],
   "schemaVersion": "4.1",
   "studioVersion": "26.0.201.0",
-  "projectVersion": "1.0.0",
+  "projectVersion": "1.0.5",
   "runtimeOptions": {
     "autoDispose": false,
     "netFrameworkLazyLoading": false,
@@ -45,7 +48,43 @@
     "processOptions": {
       "ignoredFiles": []
     },
-    "fileInfoCollection": [],
+    "fileInfoCollection": [
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "1e6c05e0-6d33-40e9-ae0e-e6eb437b0678",
+        "testCaseType": "TestCase",
+        "executionTemplateInvokeIsolated": false,
+        "fileName": "Test Cases\\UT-01_ExtractInvData_Digital.xaml"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "aa96d4ff-8f88-4fcf-bf2c-70b9b677de65",
+        "testCaseType": "TestCase",
+        "executionTemplateInvokeIsolated": false,
+        "fileName": "Test Cases\\UT-02_ExtractInvData_Scanned.xaml"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "6f2f1511-3cd6-4e13-9a80-c93edb3a64ed",
+        "testCaseType": "TestCase",
+        "executionTemplateInvokeIsolated": false,
+        "fileName": "Test Cases\\UT-03_Supabase_LogExecution.xaml"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "1df2d792-e67d-4f4a-b72b-918f09bd7110",
+        "testCaseType": "TestCase",
+        "executionTemplateInvokeIsolated": false,
+        "fileName": "Test Cases\\UT-04_Odoo_CreateNewBill.xaml"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "c8f9eca6-0dc6-4e9d-94dc-8e4dd543b8b5",
+        "testCaseType": "TestCase",
+        "executionTemplateInvokeIsolated": false,
+        "fileName": "Test Cases\\IT-04_Supabase_InsertInvoice.xaml"
+      }
+    ],
     "saveToCloud": false
   },
   "expressionLanguage": "VisualBasic",
@@ -53,6 +92,12 @@
     {
       "filePath": "Main.xaml",
       "uniqueId": "ba9a525b-5737-4303-bd73-dfeb8f3eadcb",
+      "input": [],
+      "output": []
+    },
+    {
+      "filePath": "Process_PurchaseOrder.xaml",
+      "uniqueId": "3cac0568-dd66-4bfa-a462-583f4f75fec4",
       "input": [],
       "output": []
     }

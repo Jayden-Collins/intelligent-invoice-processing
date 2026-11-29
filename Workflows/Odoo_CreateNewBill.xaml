@@ -1,12 +1,10 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="ERP" this:ERP.in_TaxRate="0" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd2="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="ERP" this:ERP.in_TaxRate="0" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd2="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
-    <x:Property Name="in_TaxAmount" Type="InArgument(x:Double)" />
     <x:Property Name="in_TaxRate" Type="InArgument(x:Int32)" />
     <x:Property Name="out_InvoiceID" Type="OutArgument(x:String)" />
     <x:Property Name="in_VendorTaxID" Type="InArgument(x:String)" />
-    <x:Property Name="in_SupabaseConnString" Type="InArgument(x:String)" />
     <x:Property Name="in_dt_LineItems" Type="InArgument(sd:DataTable)" />
-    <x:Property Name="in_TotalAmount" Type="InArgument(x:Double)" />
+    <x:Property Name="in_TotalAmount" Type="InArgument(x:Decimal)" />
     <x:Property Name="in_InvoiceNumber" Type="InArgument(x:String)" />
     <x:Property Name="in_VendorName" Type="InArgument(x:String)" />
   </x:Members>
@@ -62,6 +60,7 @@
       <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
       <x:String>UiPath.Core.Activities.Orchestrator</x:String>
       <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>UiPath.Activities.System.Orchestrator.Bindings.Contracts</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -126,35 +125,42 @@
       <AssemblyReference>System.CodeDom</AssemblyReference>
       <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
       <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.Packaging</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="ERP" sap:VirtualizedContainerService.HintSize="1740,5952" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="ERP" sap:VirtualizedContainerService.HintSize="1650,6434" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="796,5929" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="796,6411" sap2010:WorkflowViewState.IdRef="TryCatch_1">
       <TryCatch.Try>
-        <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="794,5316" sap2010:WorkflowViewState.IdRef="Sequence_15">
+        <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="794,5492" sap2010:WorkflowViewState.IdRef="Sequence_15">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Check Whether Odoo is Logged In" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="760,2434" sap2010:WorkflowViewState.IdRef="NApplicationCard_7" InteractionMode="DebuggerApi" OpenMode="[UiPath.UIAutomationNext.Enums.NAppOpenMode.IfNotOpen]" ScopeGuid="0e9d526b-bb8b-45a2-a431-f330cad444a7" Version="V2">
+          <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Check Whether Odoo is Logged In" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="760,2610" sap2010:WorkflowViewState.IdRef="NApplicationCard_7" InteractionMode="DebuggerApi" OpenMode="[UiPath.UIAutomationNext.Enums.NAppOpenMode.IfNotOpen]" ScopeGuid="0e9d526b-bb8b-45a2-a431-f330cad444a7" Version="V2">
             <uix:NApplicationCard.Body>
               <ActivityAction x:TypeArguments="x:Object">
                 <ActivityAction.Argument>
                   <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
                 </ActivityAction.Argument>
-                <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="758,2230" sap2010:WorkflowViewState.IdRef="Sequence_14">
+                <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="758,2406" sap2010:WorkflowViewState.IdRef="Sequence_14">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <uix:NCheckState CheckWindowActive="True" DisplayName="Check Whether Odoo is Logged In" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="724,2170" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="0e9d526b-bb8b-45a2-a431-f330cad444a7" Version="V5">
+                  <uix:NCheckState CheckWindowActive="True" DisplayName="Check Whether Odoo is Logged In" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="724,2346" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="0e9d526b-bb8b-45a2-a431-f330cad444a7" Version="V5">
                     <uix:NCheckState.IfExists>
                       <Sequence DisplayName="Do Nothing if the User is already Logged In" sap:VirtualizedContainerService.HintSize="722,90" sap2010:WorkflowViewState.IdRef="Sequence_7">
                         <sap:WorkflowViewStateService.ViewState>
@@ -165,14 +171,19 @@
                       </Sequence>
                     </uix:NCheckState.IfExists>
                     <uix:NCheckState.IfNotExists>
-                      <Sequence DisplayName="User is Not Logged In" sap:VirtualizedContainerService.HintSize="722,1744" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                      <Sequence DisplayName="User is Not Logged In" sap:VirtualizedContainerService.HintSize="722,1920" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                        <Sequence.Variables>
+                          <Variable x:TypeArguments="x:String" Name="str_OdooEmail" />
+                          <Variable x:TypeArguments="ss:SecureString" Name="sec_OdooPassword" />
+                        </Sequence.Variables>
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                             <x:Boolean x:Key="IsPinned">False</x:Boolean>
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
-                        <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Log In" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="688,1684" sap2010:WorkflowViewState.IdRef="NApplicationCard_6" InteractionMode="DebuggerApi" ScopeGuid="4e1f7975-f7ed-476f-80c5-ab84f33347cc" Version="V2">
+                        <ui:GetRobotCredential TimeoutMS="{x:Null}" AssetName="Odoo_Login_Cred" CacheStrategy="None" DisplayName="Get Credential" FolderPath="Shared" sap:VirtualizedContainerService.HintSize="688,176" sap2010:WorkflowViewState.IdRef="GetRobotCredential_1" Password="[sec_OdooPassword]" Username="[str_OdooEmail]" />
+                        <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Edge Odoo(1)" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="688,1684" sap2010:WorkflowViewState.IdRef="NApplicationCard_6" InteractionMode="DebuggerApi" ScopeGuid="4e1f7975-f7ed-476f-80c5-ab84f33347cc" Version="V2">
                           <uix:NApplicationCard.Body>
                             <ActivityAction x:TypeArguments="x:Object">
                               <ActivityAction.Argument>
@@ -182,9 +193,10 @@
                                 <sap:WorkflowViewStateService.ViewState>
                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
                                   </scg:Dictionary>
                                 </sap:WorkflowViewStateService.ViewState>
-                                <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Enter Email" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="652,297" sap2010:WorkflowViewState.IdRef="NTypeInto_2" InteractionMode="Simulate" ScopeIdentifier="4e1f7975-f7ed-476f-80c5-ab84f33347cc" Text="jaydrewcollins@gmail.com" Version="V5">
+                                <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="[UiPath.UIAutomationNext.Enums.NClickMode.None]" DisplayName="Enter Email" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="652,297" sap2010:WorkflowViewState.IdRef="NTypeInto_2" InteractionMode="Simulate" ScopeIdentifier="4e1f7975-f7ed-476f-80c5-ab84f33347cc" Text="[str_OdooEmail]" Version="V5">
                                   <uix:NTypeInto.Target>
                                     <uix:TargetAnchorable BrowserURL="rpa-group-3.odoo.com/web/login" ContentHash="gEYnRyM3Yk24NZBilq_Acg" DesignTimeRectangle="816, 268, 358, 59" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl id='login' tag='INPUT' type='text' class='form-control' placeholder='Enter your email' aaname='Email Choose a user ' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="86c8fc9f-0fa6-44ce-b255-e56d14a49776" InformativeScreenshot="63ad16fe0de09d5f6650ff8212b1fee6.jpg" IsResponsive="True" Reference="g3ERIxyViEiCnanPO7oZJw/Nq0J2NTZPEu5zlzsejqBCQ" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Odoo' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
                                       <uix:TargetAnchorable.Anchors>
@@ -205,7 +217,7 @@
                                     </uix:VerifyExecutionTypeIntoOptions>
                                   </uix:NTypeInto.VerifyOptions>
                                 </uix:NTypeInto>
-                                <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Enter Password" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="652,297" sap2010:WorkflowViewState.IdRef="NTypeInto_3" InteractionMode="Simulate" ScopeIdentifier="4e1f7975-f7ed-476f-80c5-ab84f33347cc" Text="abcd1234" Version="V5">
+                                <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="[UiPath.UIAutomationNext.Enums.NClickMode.None]" DisplayName="Enter Password" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="652,297" sap2010:WorkflowViewState.IdRef="NTypeInto_3" InteractionMode="Simulate" ScopeIdentifier="4e1f7975-f7ed-476f-80c5-ab84f33347cc" SecureText="[sec_OdooPassword]" Version="V5">
                                   <uix:NTypeInto.Target>
                                     <uix:TargetAnchorable BrowserURL="rpa-group-3.odoo.com/web/login" DesignTimeRectangle="816, 404, 320, 59" ElementType="InputBoxPassword" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl id='password' tag='INPUT' type='password' class='form-control' placeholder='Enter your password' aaname='Password' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="770bbf20-2d88-41cd-8574-b94cb99877f9" InformativeScreenshot="bf11918036f3d8224c79e193d79d0720.jpg" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Odoo' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
                                       <uix:TargetAnchorable.Anchors>
@@ -294,7 +306,7 @@
                             </ActivityFunc>
                           </uix:NApplicationCard.OCREngine>
                           <uix:NApplicationCard.TargetApp>
-                            <uix:TargetApp Area="-1929, 103, 1938, 1218" BrowserType="Edge" ContentHash="HuEuGPPrrUasZfBvZmOOlw" IconBase64="iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAD6SURBVDhPrVLBjcIwEKSElHAlUALPO69PSgfkAWuHD+OI/9EJdJISUkJKSAmgBbSsfTnpJBjJn4xnPJndxeLdQI2qc/yTXBgThcvjDB2FE+r4Ud7PkKhdJ+LJCMsz4YtR6m5IPux/C8RszrBdZ2KJZi/Chx4+rpR322Wi0GdJVqjUIBGfrViJAtak83x8Ep4HNXC7ZaYykFQmxaiEjZYpZmB/1Xx83UBnfvAbLa8E6p2UeX/M8fAkfDyaFP8qERROSqBuqmLevYxOeb+R8swYecJnsZVwsTEGenFukUB/bCOoxZwge/k7NqUug0QD8RlmN6Rk6SnbvnfhCuLC9xMqQhrAAAAAAElFTkSuQmCC" InformativeScreenshot="2f4bcda61868fb6e97435e80c235bd2b.jpg" Reference="g3ERIxyViEiCnanPO7oZJw/_K7HyzfzFEy4a-eSzLmQKw" Selector="&lt;html app='msedge.exe' title='Odoo' /&gt;" Url="https://rpa-group-3.odoo.com/web/login?redirect=%2Fodoo%2Fvendor-bills%2F%3F" Version="V3" />
+                            <uix:TargetApp Area="-1929, 103, 1938, 1218" BrowserType="Edge" ContentHash="LXmSH6ydVEyycl9Hee8HAw" IconBase64="iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAD6SURBVDhPrVLBjcIwEKSElHAlUALPO69PSgfkAWuHD+OI/9EJdJISUkJKSAmgBbSsfTnpJBjJn4xnPJndxeLdQI2qc/yTXBgThcvjDB2FE+r4Ud7PkKhdJ+LJCMsz4YtR6m5IPux/C8RszrBdZ2KJZi/Chx4+rpR322Wi0GdJVqjUIBGfrViJAtak83x8Ep4HNXC7ZaYykFQmxaiEjZYpZmB/1Xx83UBnfvAbLa8E6p2UeX/M8fAkfDyaFP8qERROSqBuqmLevYxOeb+R8swYecJnsZVwsTEGenFukUB/bCOoxZwge/k7NqUug0QD8RlmN6Rk6SnbvnfhCuLC9xMqQhrAAAAAAElFTkSuQmCC" InformativeScreenshot="2f4bcda61868fb6e97435e80c235bd2b.jpg" Reference="g3ERIxyViEiCnanPO7oZJw/_K7HyzfzFEy4a-eSzLmQKw" Selector="&lt;html app='msedge.exe' title='Odoo' /&gt;" Url="https://rpa-group-3.odoo.com/web/login" Version="V3" />
                           </uix:NApplicationCard.TargetApp>
                         </uix:NApplicationCard>
                       </Sequence>
@@ -329,7 +341,7 @@
               <uix:TargetApp Area="-1929, 103, 1938, 1218" BrowserType="Edge" IconBase64="iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAD6SURBVDhPrVLBjcIwEKSElHAlUALPO69PSgfkAWuHD+OI/9EJdJISUkJKSAmgBbSsfTnpJBjJn4xnPJndxeLdQI2qc/yTXBgThcvjDB2FE+r4Ud7PkKhdJ+LJCMsz4YtR6m5IPux/C8RszrBdZ2KJZi/Chx4+rpR322Wi0GdJVqjUIBGfrViJAtak83x8Ep4HNXC7ZaYykFQmxaiEjZYpZmB/1Xx83UBnfvAbLa8E6p2UeX/M8fAkfDyaFP8qERROSqBuqmLevYxOeb+R8swYecJnsZVwsTEGenFukUB/bCOoxZwge/k7NqUug0QD8RlmN6Rk6SnbvnfhCuLC9xMqQhrAAAAAAElFTkSuQmCC" InformativeScreenshot="4e97cb9181b89b8c250f6ef03254a032.jpg" Selector="&lt;html app='msedge.exe' title='Bills' /&gt;" Url="https://rpa-group-3.odoo.com/odoo/vendor-bills/new" Version="V3" />
             </uix:NApplicationCard.TargetApp>
           </uix:NApplicationCard>
-          <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Create New Vendor Bill" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="760,2822" sap2010:WorkflowViewState.IdRef="NApplicationCard_2" ScopeGuid="da0aa217-3ccc-4e11-a0a3-94cdc4e96127" Version="V2">
+          <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Edge Draft Bill" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="760,2822" sap2010:WorkflowViewState.IdRef="NApplicationCard_2" ScopeGuid="da0aa217-3ccc-4e11-a0a3-94cdc4e96127" Version="V2">
             <uix:NApplicationCard.Body>
               <ActivityAction x:TypeArguments="x:Object">
                 <ActivityAction.Argument>
@@ -511,7 +523,7 @@
               </ActivityFunc>
             </uix:NApplicationCard.OCREngine>
             <uix:NApplicationCard.TargetApp>
-              <uix:TargetApp Area="-1929, 103, 1938, 1218" BrowserType="Edge" ContentHash="S0lGFEBVBk-HA-hWVHG0-A" IconBase64="iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAD6SURBVDhPrVLBjcIwEKSElHAlUALPO69PSgfkAWuHD+OI/9EJdJISUkJKSAmgBbSsfTnpJBjJn4xnPJndxeLdQI2qc/yTXBgThcvjDB2FE+r4Ud7PkKhdJ+LJCMsz4YtR6m5IPux/C8RszrBdZ2KJZi/Chx4+rpR322Wi0GdJVqjUIBGfrViJAtak83x8Ep4HNXC7ZaYykFQmxaiEjZYpZmB/1Xx83UBnfvAbLa8E6p2UeX/M8fAkfDyaFP8qERROSqBuqmLevYxOeb+R8swYecJnsZVwsTEGenFukUB/bCOoxZwge/k7NqUug0QD8RlmN6Rk6SnbvnfhCuLC9xMqQhrAAAAAAElFTkSuQmCC" InformativeScreenshot="7eff6a138a279910a47cd56b2189c966.jpg" Reference="g3ERIxyViEiCnanPO7oZJw/_Rj4tQSQyUKATshomtNFcw" Selector="&lt;html app='msedge.exe' title='*bill*' /&gt;" Url="https://rpa-group-3.odoo.com/odoo/vendor-bills/new" Version="V3" />
+              <uix:TargetApp Area="-1929, 103, 1938, 1218" BrowserType="Edge" ContentHash="AjjrM8d53UG-tiHUshfRkw" IconBase64="iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAD6SURBVDhPrVLBjcIwEKSElHAlUALPO69PSgfkAWuHD+OI/9EJdJISUkJKSAmgBbSsfTnpJBjJn4xnPJndxeLdQI2qc/yTXBgThcvjDB2FE+r4Ud7PkKhdJ+LJCMsz4YtR6m5IPux/C8RszrBdZ2KJZi/Chx4+rpR322Wi0GdJVqjUIBGfrViJAtak83x8Ep4HNXC7ZaYykFQmxaiEjZYpZmB/1Xx83UBnfvAbLa8E6p2UeX/M8fAkfDyaFP8qERROSqBuqmLevYxOeb+R8swYecJnsZVwsTEGenFukUB/bCOoxZwge/k7NqUug0QD8RlmN6Rk6SnbvnfhCuLC9xMqQhrAAAAAAElFTkSuQmCC" InformativeScreenshot="7eff6a138a279910a47cd56b2189c966.jpg" Reference="g3ERIxyViEiCnanPO7oZJw/_Rj4tQSQyUKATshomtNFcw" Selector="&lt;html app='msedge.exe' title='*bill*' /&gt;" Url="https://rpa-group-3.odoo.com/odoo/vendor-bills/new" Version="V3" />
             </uix:NApplicationCard.TargetApp>
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -528,9 +540,10 @@
             <ActivityAction.Argument>
               <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
             </ActivityAction.Argument>
-            <Sequence sap2010:Annotation.AnnotationText="If there is an error when creating the bill in Odoo, take a screenshot." DisplayName="Catch" sap:VirtualizedContainerService.HintSize="794,456" sap2010:WorkflowViewState.IdRef="Sequence_16">
+            <Sequence sap2010:Annotation.AnnotationText="If there is an error when creating the bill in Odoo, take a screenshot." DisplayName="Catch" sap:VirtualizedContainerService.HintSize="794,697" sap2010:WorkflowViewState.IdRef="Sequence_16">
               <Sequence.Variables>
                 <Variable x:TypeArguments="ui:Image" Name="img_UIError" />
+                <Variable x:TypeArguments="x:String" Name="str_ScreenshotPath" />
               </Sequence.Variables>
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -550,23 +563,31 @@
                   </ui:Target>
                 </ui:TakeScreenshot.Target>
               </ui:TakeScreenshot>
-              <ui:SaveImage DisplayName="Save Image" FileName="[&quot;\Data\Archive\Failed\&quot; &amp; in_InvoiceNumber &amp; &quot;_UI_Crash_&quot; &amp; Now.ToString(&quot;HHmmss&quot;) &amp; &quot;.png&quot;]" sap:VirtualizedContainerService.HintSize="760,167" sap2010:WorkflowViewState.IdRef="SaveImage_1" Image="[img_UIError]" />
-              <Rethrow sap2010:Annotation.AnnotationText="Trigger the Catch block in the Main sequence." sap:VirtualizedContainerService.HintSize="760,79" sap2010:WorkflowViewState.IdRef="Rethrow_1">
+              <Assign sap2010:Annotation.AnnotationText="Define the screenshot path." sap:VirtualizedContainerService.HintSize="760,206" sap2010:WorkflowViewState.IdRef="Assign_5">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[str_ScreenshotPath]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">["C:\Users\Admin\Documents\Data\Archive\Failed\" &amp; in_InvoiceNumber &amp; "_UI_Crash_" &amp; Now.ToString("HHmmss") &amp; ".png"]</InArgument>
+                </Assign.Value>
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-              </Rethrow>
+              </Assign>
+              <ui:SaveImage DisplayName="Save Image" FileName="[str_ScreenshotPath]" sap:VirtualizedContainerService.HintSize="760,167" sap2010:WorkflowViewState.IdRef="SaveImage_1" Image="[img_UIError]" />
+              <Throw Exception="[New System.Exception(exception.Message &amp; &quot; | Screenshot saved at: &quot; &amp; str_ScreenshotPath, exception)]" sap:VirtualizedContainerService.HintSize="760,114" sap2010:WorkflowViewState.IdRef="Throw_1" />
             </Sequence>
           </ActivityAction>
         </Catch>
       </TryCatch.Catches>
       <TryCatch.Finally>
-        <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="794,25" sap2010:WorkflowViewState.IdRef="Sequence_17">
+        <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="794,90" sap2010:WorkflowViewState.IdRef="Sequence_17">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
-              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
         </Sequence>
