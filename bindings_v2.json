@@ -1,0 +1,45 @@
+{
+  "version": "2.0",
+  "resources": [
+    {
+      "activityDisplayName": "Get IMAP Email List",
+      "activityId": "GetIMAPMailMessages_2",
+      "resource": "Connection",
+      "key": "83cba61b-7ad5-41c5-8b92-e747c9da020b",
+      "id": "Connection83cba61b-7ad5-41c5-8b92-e747c9da020b83cba61b-7ad5-41c5-8b92-e747c9da020bFalse",
+      "value": {
+        "ConnectionId": {
+          "defaultValue": "83cba61b-7ad5-41c5-8b92-e747c9da020b",
+          "isExpression": false,
+          "displayName": "Connection",
+          "description": "The connection to be used"
+        }
+      },
+      "metadata": {
+        "BindingsVersion": "2.2",
+        "UseConnectionService": "True",
+        "Connector": "uipath-mail-mail"
+      }
+    },
+    {
+      "activityDisplayName": "Send Email",
+      "activityId": "SendEmailConnections_1",
+      "resource": "Connection",
+      "key": "1cd9e5e1-9954-4523-9891-dd516adf09bf",
+      "id": "Connection1cd9e5e1-9954-4523-9891-dd516adf09bf1cd9e5e1-9954-4523-9891-dd516adf09bfFalse",
+      "value": {
+        "ConnectionId": {
+          "defaultValue": "1cd9e5e1-9954-4523-9891-dd516adf09bf",
+          "isExpression": false,
+          "displayName": "Connection",
+          "description": "The connection to be used"
+        }
+      },
+      "metadata": {
+        "BindingsVersion": "2.2",
+        "Connector": "uipath-google-gmail",
+        "UseConnectionService": "True"
+      }
+    }
+  ]
+}

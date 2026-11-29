@@ -263,7 +263,7 @@
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" sap2010:Annotation.AnnotationText="Display the raw extracted text." AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="616,145" sap2010:WorkflowViewState.IdRef="MessageBox_1" Text="[rawText]">
+                <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" sap2010:Annotation.AnnotationText="Display the raw extracted text." AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="616,145" sap2010:WorkflowViewState.IdRef="MessageBox_6" Text="[rawText]">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
@@ -273,7 +273,7 @@
               </Sequence>
             </ui:CommentOut.Body>
           </ui:CommentOut>
-          <ui:ReadTextFile File="{x:Null}" Content="[groqAPIKey]" DisplayName="Read Text File" FileName="Data\Temp\groq_api_key.txt" sap:VirtualizedContainerService.HintSize="686,124" sap2010:WorkflowViewState.IdRef="ReadTextFile_1" />
+          <ui:ReadTextFile File="{x:Null}" Content="[groqAPIKey]" DisplayName="Read Text File" FileName="C:/Users/Admin/Documents/Data/Temp/groq_api_key.txt" sap:VirtualizedContainerService.HintSize="686,124" sap2010:WorkflowViewState.IdRef="ReadTextFile_1" />
           <Assign sap:VirtualizedContainerService.HintSize="686,175" sap2010:WorkflowViewState.IdRef="Assign_1">
             <Assign.To>
               <OutArgument x:TypeArguments="x:String">[prompt]</OutArgument>
@@ -291,7 +291,7 @@
           </uwah:NetHttpRequest>
           <ui:DeserializeJson x:TypeArguments="njl:JObject" Settings="{x:Null}" DisplayName="Deserialize JSON" sap:VirtualizedContainerService.HintSize="686,174" sap2010:WorkflowViewState.IdRef="DeserializeJson`1_1" JsonObject="[responseJson]" JsonSample="" JsonString="[response.TextContent]" />
           <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="686,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Trace" Message="[&quot;responseJson: &quot; &amp; response.TextContent]" />
-          <ui:DeserializeJson x:TypeArguments="njl:JObject" JsonSample="{x:Null}" Settings="{x:Null}" DisplayName="Deserialize JSON" sap:VirtualizedContainerService.HintSize="686,174" sap2010:WorkflowViewState.IdRef="DeserializeJson`1_2" JsonObject="[out_InvoiceJson]" JsonString="[responseJson(&quot;choices&quot;)(0)(&quot;message&quot;)(&quot;content&quot;).ToString]" />
+          <ui:DeserializeJson x:TypeArguments="njl:JObject" JsonSample="{x:Null}" Settings="{x:Null}" DisplayName="Deserialize JSON" sap:VirtualizedContainerService.HintSize="416,174" sap2010:WorkflowViewState.IdRef="DeserializeJson`1_2" JsonObject="[out_InvoiceJson]" JsonString="[responseJson(&quot;choices&quot;)(0)(&quot;message&quot;)(&quot;content&quot;).ToString]" />
           <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="686,307" sap2010:WorkflowViewState.IdRef="CommentOut_2">
             <ui:CommentOut.Body>
               <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="650,205" sap2010:WorkflowViewState.IdRef="Sequence_15">
@@ -300,7 +300,7 @@
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" sap2010:Annotation.AnnotationText="Display the data extracted by the LLM." AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="616,145" sap2010:WorkflowViewState.IdRef="MessageBox_2" Text="[out_InvoiceJson]">
+                <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" sap2010:Annotation.AnnotationText="Display the data extracted by the LLM." AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="616,145" sap2010:WorkflowViewState.IdRef="MessageBox_5" Text="[out_InvoiceJson]">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>

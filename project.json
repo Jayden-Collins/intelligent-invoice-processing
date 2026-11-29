@@ -20,7 +20,7 @@
   "entitiesStores": [],
   "schemaVersion": "4.1",
   "studioVersion": "26.0.201.0",
-  "projectVersion": "1.0.1",
+  "projectVersion": "1.0.5",
   "runtimeOptions": {
     "autoDispose": false,
     "netFrameworkLazyLoading": false,
@@ -48,7 +48,43 @@
     "processOptions": {
       "ignoredFiles": []
     },
-    "fileInfoCollection": [],
+    "fileInfoCollection": [
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "1e6c05e0-6d33-40e9-ae0e-e6eb437b0678",
+        "testCaseType": "TestCase",
+        "executionTemplateInvokeIsolated": false,
+        "fileName": "Test Cases\\UT-01_ExtractInvData_Digital.xaml"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "aa96d4ff-8f88-4fcf-bf2c-70b9b677de65",
+        "testCaseType": "TestCase",
+        "executionTemplateInvokeIsolated": false,
+        "fileName": "Test Cases\\UT-02_ExtractInvData_Scanned.xaml"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "6f2f1511-3cd6-4e13-9a80-c93edb3a64ed",
+        "testCaseType": "TestCase",
+        "executionTemplateInvokeIsolated": false,
+        "fileName": "Test Cases\\UT-03_Supabase_LogExecution.xaml"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "1df2d792-e67d-4f4a-b72b-918f09bd7110",
+        "testCaseType": "TestCase",
+        "executionTemplateInvokeIsolated": false,
+        "fileName": "Test Cases\\UT-04_Odoo_CreateNewBill.xaml"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "c8f9eca6-0dc6-4e9d-94dc-8e4dd543b8b5",
+        "testCaseType": "TestCase",
+        "executionTemplateInvokeIsolated": false,
+        "fileName": "Test Cases\\IT-04_Supabase_InsertInvoice.xaml"
+      }
+    ],
     "saveToCloud": false
   },
   "expressionLanguage": "VisualBasic",
